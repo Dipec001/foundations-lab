@@ -5,6 +5,14 @@ terraform {
       version = "6.74.0"
     }
   }
+
+  backend "s3" {
+    bucket = "terraform-state-bkt-719976660548" 
+    key    = "week4/vpc/terraform.tfstate"
+    region = "eu-west-1"
+
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
